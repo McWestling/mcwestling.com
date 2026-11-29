@@ -483,8 +483,9 @@ a:focus-visible {
   vertical-align: -0.15em;
 }
 
-/* A symbol of the work, set in a line of prose. */
-.page-content p img {
+/* A symbol of the work or a tool's logo, set in a line of prose or a list. */
+.page-content p img,
+.page-content li img {
   vertical-align: -0.25em;
 }
 
