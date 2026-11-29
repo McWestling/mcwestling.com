@@ -393,6 +393,7 @@ a:focus-visible {
   --paper: #ffffff;
   --ink: #050708;
   color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   max-width: 44rem;
   margin: clamp(3rem, 12vh, 8rem) auto 0;
   padding: clamp(1.5rem, 5vw, 3rem);
