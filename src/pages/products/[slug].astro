@@ -20,7 +20,7 @@ const { Content } = await render(product);
   <p class="pitch">{pitch}</p>
   <p class="meta">
     {url && <a href={url}>{url.replace(/^https?:\/\//, "")}</a>}
-    <span><time>{iso(created)}</time> (updated <time>{iso(updated)}</time>)</span>
+    <span><time>{iso(created)}</time>{iso(updated) !== iso(created) && <> (updated <time>{iso(updated)}</time>)</>}</span>
   </p>
   <Content />
   <script is:inline defer src="/live-strip.js"></script>

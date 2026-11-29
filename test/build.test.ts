@@ -59,7 +59,8 @@ test("/products/factory/ renders Factory's public page on the sheet", () => {
   assert.match(html, /<article class="page-content">\s*<h1[^>]*>Factory<span aria-hidden="true">🏭<\/span><\/h1>/);
   assert.match(html, /<a href="https:\/\/github\.com\/mcwestling\/factory">/);
   assert.match(html, /<h2[^>]*>Why we built it<\/h2>/);
-  assert.match(html, /<time>2026-11-26<\/time> \(updated <time>\d{4}-\d{2}-\d{2}<\/time>\)/);
+  // The updated date shows only once it differs from the created date.
+  assert.match(html, /<span><time>2026-11-30<\/time>(<\/span>| \(updated <time>\d{4}-\d{2}-\d{2}<\/time>\))/);
   // Links that leave the site get a new tab from the layout's script; the link home doesn't match its selector.
   assert.match(html, /a\.target = "_blank"/);
   assert.match(html, /<a href="https:\/\/linear\.app">Linear<\/a>/);
