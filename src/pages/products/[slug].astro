@@ -18,10 +18,10 @@ const { Content } = await render(product);
 
 <Layout title={name} description={pitch}>
   <h1>{emoji && <><span aria-hidden="true">{emoji}</span>{" "}</>}{name}</h1>
-  <p>{pitch}</p>
-  {url && <p><a href={url}>{url.replace(/^https?:\/\//, "")}</a></p>}
-  <p class="dates">
-    <time datetime={iso(created)}>{day(created)}</time> · updated <time datetime={iso(updated)}>{day(updated)}</time>
+  <p class="pitch">{pitch}</p>
+  <p class="meta">
+    {url && <a href={url}>{url.replace(/^https?:\/\//, "")}</a>}
+    <span><time datetime={iso(created)}>{day(created)}</time> · updated <time datetime={iso(updated)}>{day(updated)}</time></span>
   </p>
   <Content />
   <script is:inline defer src="/live-strip.js"></script>

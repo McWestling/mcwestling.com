@@ -523,11 +523,34 @@ a:focus-visible {
   width: 100%;
 }
 
-/* The dates sit close under the product's link, then a gap before the page begins. */
-.page-content .dates {
-  margin: -0.6rem 0 2.5rem;
-  color: var(--ground-link);
+/* An emoji beside a product's name stands upright. */
+.page-content h1 [aria-hidden] {
+  font-size: 0.72em;
+  font-style: normal;
+}
+
+/* A product's pitch is its lead paragraph. */
+.page-content .pitch {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* The product's link and dates share one small row under a hairline, then a gap before the page begins. */
+.page-content .meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1.5rem;
+  margin: 1.6rem 0 2.5rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
   font-size: 0.8rem;
+}
+
+.page-content .meta span {
+  color: var(--ground-link);
 }
 
 .page-content figcaption {
