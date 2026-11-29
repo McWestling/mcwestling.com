@@ -312,6 +312,11 @@ a:focus-visible {
     --sheet-shadow: rgb(0 0 0 / 45%);
   }
 
+  .page-content {
+    --paper: #050708;
+    --ink: #dddddd;
+  }
+
   .logo-wrap {
     -webkit-filter: drop-shadow(0 1.25rem 1.9rem rgb(0 0 0 / 45%))
       saturate(0.88) brightness(0.86);
@@ -378,8 +383,12 @@ a:focus-visible {
   text-decoration: none;
 }
 
-/* A sheet of paper standing over the horizon. The header and footer stay off it. */
+/* A sheet of paper standing over the horizon. The header and footer stay off it.
+   The sheet is plain white with near-black text, so a page's drawings can bring their own colours. */
 .page-content {
+  --paper: #ffffff;
+  --ink: #050708;
+  color: var(--ink);
   max-width: 44rem;
   margin: clamp(3rem, 12vh, 8rem) auto 0;
   padding: clamp(1.5rem, 5vw, 3rem);

@@ -38,17 +38,18 @@ export function checkDrawings(product: Product, text: string, drawings: string[]
 
 // The contract's black, white and grays (docs/public-page-contract.md in Factory), swapped for this site's colours.
 const palette: Record<string, string> = {
-  "--ink:#000": "--ink:#17130f",
-  "--ink:#fff": "--ink:#eee6d6",
-  "--tone:#888": "--tone:#8f8372",
-  "--tone:#999": "--tone:#a99f8e",
-  "--on:#000": "--on:#17130f",
-  "--mark:#444": "--mark:#e0632a",
-  "--mark:#bbb": "--mark:#e0632a",
+  "--ink:#000": "--ink:#050708",
+  "--ink:#fff": "--ink:#dddddd",
+  "--tone:#888": "--tone:#d4d4d4",
+  "--tone:#999": "--tone:#898989",
+  "--work:#ccc": "--work:#1d93b2",
+  "--on:#000": "--on:#050708",
+  "--mark:#444": "--mark:#f1553a",
+  "--mark:#bbb": "--mark:#f1553a",
 };
 
 // Gives an SVG drawing this site's colours. A colour the contract doesn't name is left as it is.
-export const tint = (svg: string) => svg.replace(/--(?:ink|tone|on|mark):#[0-9a-f]{3,6}\b/g, (set) => palette[set] ?? set);
+export const tint = (svg: string) => svg.replace(/--(?:ink|tone|work|on|mark):#[0-9a-f]{3,6}\b/g, (set) => palette[set] ?? set);
 
 // Reads one path from the repo's default branch, as bytes: a file as it is, or a folder as a JSON listing.
 function read(product: Product, path: string) {

@@ -29,10 +29,10 @@ test("a public page may only show images that are in its images folder", () => {
 });
 
 test("a drawing's grays become the site's colours, and nothing else changes", () => {
-  const svg = '<style>.fd{--ink:#000;--tone:#888;--on:#000;--mark:#444}@media(prefers-color-scheme:dark){.fd{--ink:#fff;--tone:#999;--mark:#bbb}}</style><rect fill="#000"/>';
+  const svg = '<style>.fd{--ink:#000;--tone:#888;--work:#ccc;--on:#000;--mark:#444}@media(prefers-color-scheme:dark){.fd{--ink:#fff;--tone:#999;--mark:#bbb}}</style><rect fill="#000"/>';
   assert.equal(
     tint(svg),
-    '<style>.fd{--ink:#17130f;--tone:#8f8372;--on:#17130f;--mark:#e0632a}@media(prefers-color-scheme:dark){.fd{--ink:#eee6d6;--tone:#a99f8e;--mark:#e0632a}}</style><rect fill="#000"/>',
+    '<style>.fd{--ink:#050708;--tone:#d4d4d4;--work:#1d93b2;--on:#050708;--mark:#f1553a}@media(prefers-color-scheme:dark){.fd{--ink:#dddddd;--tone:#898989;--mark:#f1553a}}</style><rect fill="#000"/>',
   );
   assert.equal(tint("<style>.fd{--ink:#123456}</style>"), "<style>.fd{--ink:#123456}</style>");
 });

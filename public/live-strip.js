@@ -25,7 +25,7 @@ function run(svg) {
     const [x, y, r] = slots[slot];
     const g = make("g", { transform: `translate(${x} ${y})` }, wait);
     const fly = make("g", { class: "fly", style: `--fx:${from[0] - x}px;--fy:${from[1] - y}px` }, g);
-    make("rect", { class: "a", x: -8, y: -8, width: 16, height: 16, transform: `rotate(${r})` }, fly);
+    make("rect", { class: "w", x: -8, y: -8, width: 16, height: 16, rx: 2, transform: `rotate(${r})` }, fly);
     waiting[slot] = { g, fly, at: performance.now() };
     lastActive = performance.now();
   };
