@@ -30,6 +30,15 @@
 
 html {
   min-height: 100%;
+  background: var(--ground);
+}
+
+/* The sky and the ground. Pinned to the window, so the horizon stays put while a page scrolls over it. */
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background: linear-gradient(
     to bottom,
     var(--paper) 0,
@@ -312,11 +321,6 @@ a:focus-visible {
     --sheet-shadow: rgb(0 0 0 / 45%);
   }
 
-  .page-content {
-    --paper: #050708;
-    --ink: #dddddd;
-  }
-
   .logo-wrap {
     -webkit-filter: drop-shadow(0 1.25rem 1.9rem rgb(0 0 0 / 45%))
       saturate(0.88) brightness(0.86);
@@ -396,6 +400,14 @@ a:focus-visible {
   box-shadow: 0 1.25rem 1.7rem var(--sheet-shadow);
   font-size: 1.0625rem;
   line-height: 1.55;
+}
+
+/* After the rule above, so it wins in dark mode. */
+@media (prefers-color-scheme: dark) {
+  .page-content {
+    --paper: #050708;
+    --ink: #dddddd;
+  }
 }
 
 .page-content h1,
