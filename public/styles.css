@@ -483,6 +483,11 @@ a:focus-visible {
   vertical-align: -0.15em;
 }
 
+/* A symbol of the work, set in a line of prose. */
+.page-content p img {
+  vertical-align: -0.25em;
+}
+
 /* A link to a heading, added by the product page. It shows on hover, and faintly where there is no hover. */
 .page-content .anchor {
   margin-left: 0.3em;
