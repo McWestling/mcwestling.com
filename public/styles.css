@@ -523,10 +523,12 @@ a:focus-visible {
   width: 100%;
 }
 
-/* An emoji beside a product's name stands upright. */
+/* A product's emoji stands upright at the sheet's right edge, across from its name. */
 .page-content h1 [aria-hidden] {
+  float: right;
   font-size: 0.72em;
   font-style: normal;
+  line-height: 1.45;
 }
 
 /* A product's pitch is its lead paragraph. */
