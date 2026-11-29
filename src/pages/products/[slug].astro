@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import listed from "../../../products.json";
+
+export async function getStaticPaths() {
+  const products = await getCollection("products");
+  return products.map((product) => ({ params: { slug: product.id }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const { name, pitch, url, created, updated } = product.data;
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const emoji = listed.find(({ slug }) => slug === product.id)?.emoji;
+const { Content } = await render(product);
+---
+
+<Layout title={name} description={pitch}>
+  <h1>{name}{emoji && <span aria-hidden="true">{emoji}</span>}</h1>
+  <p class="pitch">{pitch}</p>
+  <p class="meta">
+    {url && <a href={url}>{url.replace(/^https?:\/\//, "")}</a>}
+    <span><time>{iso(created)}</time>{iso(updated) !== iso(created) && <> (updated <time>{iso(updated)}</time>)</>}</span>
+  </p>
+  <Content />
+  <script is:inline defer src="/live-strip.js"></script>
+  <script is:inline>
+    for (const h of document.querySelectorAll(".page-content :is(h2, h3)[id]"))
+      h.insertAdjacentHTML("beforeend", `<a class="anchor" href="#${h.id}" aria-label="Link to this section">#</a>`);
+  </script>
+</Layout>
