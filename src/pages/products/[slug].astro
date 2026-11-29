@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import listed from "../../../products.json";
 
 export async function getStaticPaths() {
   const products = await getCollection("products");
@@ -11,11 +12,12 @@ const { product } = Astro.props;
 const { name, pitch, url, created, updated } = product.data;
 const day = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const iso = (d: Date) => d.toISOString().slice(0, 10);
+const emoji = listed.find(({ slug }) => slug === product.id)?.emoji;
 const { Content } = await render(product);
 ---
 
 <Layout title={name} description={pitch}>
-  <h1>{name}</h1>
+  <h1>{emoji && <><span aria-hidden="true">{emoji}</span>{" "}</>}{name}</h1>
   <p>{pitch}</p>
   {url && <p><a href={url}>{url.replace(/^https?:\/\//, "")}</a></p>}
   <p class="dates">

@@ -41,25 +41,22 @@ test("wrangler serves the build output at mcwestling.com", () => {
   assert.ok(existsSync(new URL("../dist/app.js", import.meta.url)));
 });
 
-test("the nav reads About, Products, Contact on content pages", () => {
-  for (const path of ["/about/", "/privacy/", "/products/", "/products/factory/"]) {
+test("the nav reads About, Contact on content pages", () => {
+  for (const path of ["/about/", "/privacy/", "/products/factory/"]) {
     const nav = page(path).match(/<header class="page-header">[\s\S]*?(<nav[\s\S]*?<\/nav>)/)?.[1] ?? "";
     const links = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
-    assert.deepEqual(links, ["About", "Products", "Contact"], path);
+    assert.deepEqual(links, ["About", "Contact"], path);
   }
 });
 
-test("/products/ lists Factory with its pitch, linking to its page", () => {
-  const html = page("/products/");
-  assert.match(html, /<title>Products · McWestling<\/title>/);
-  assert.match(html, /<a href="\/products\/factory\/">Factory<\/a>/);
-  assert.match(html, /Factory turns ideas into finished software changes/);
+test("there is no products index; About lists the products", () => {
+  assert.ok(!existsSync(new URL("../dist/products/index.html", import.meta.url)));
 });
 
 test("/products/factory/ renders Factory's public page on the sheet", () => {
   const html = page("/products/factory/");
   assert.match(html, /<title>Factory · McWestling<\/title>/);
-  assert.match(html, /<article class="page-content">\s*<h1[^>]*>Factory<\/h1>/);
+  assert.match(html, /<article class="page-content">\s*<h1[^>]*><span aria-hidden="true">🏭<\/span> Factory<\/h1>/);
   assert.match(html, /<a href="https:\/\/github\.com\/mcwestling\/factory">/);
   assert.match(html, /<h2[^>]*>Why we built it<\/h2>/);
   assert.match(html, /<time datetime="2026-11-26">Nov 26, 2026<\/time> · updated <time datetime="\d{4}-\d{2}-\d{2}">/);
