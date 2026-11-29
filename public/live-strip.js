@@ -48,7 +48,8 @@ function run(svg) {
         g.remove();
         if (leg.end) seal.style.opacity = 1;
       });
-      delay += leg.pass ? PASS : HOLD;
+      // A leg marked `along` shares its time with the next one: the item leaves one row as it enters the next.
+      if (!leg.along) delay += leg.pass ? PASS : HOLD;
     }
   };
 
