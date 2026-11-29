@@ -10,7 +10,6 @@ export async function getStaticPaths() {
 
 const { product } = Astro.props;
 const { name, pitch, url, created, updated } = product.data;
-const day = (d: Date) => d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const emoji = listed.find(({ slug }) => slug === product.id)?.emoji;
 const { Content } = await render(product);
@@ -21,7 +20,7 @@ const { Content } = await render(product);
   <p class="pitch">{pitch}</p>
   <p class="meta">
     {url && <a href={url}>{url.replace(/^https?:\/\//, "")}</a>}
-    <span><time datetime={iso(created)}>{day(created)}</time> · updated <time datetime={iso(updated)}>{day(updated)}</time></span>
+    <span><time>{iso(created)}</time> (updated <time>{iso(updated)}</time>)</span>
   </p>
   <Content />
   <script is:inline defer src="/live-strip.js"></script>
