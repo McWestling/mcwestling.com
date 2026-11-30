@@ -1,16 +1,19 @@
 # mcwestling.com
 
-🏰 Landing page for McWestling, our family holding company
+🏰 The website for McWestling, our family software factory and holding company
 
 ## What it does
 
-Not much, on purpose. [mcwestling.com](https://mcwestling.com) is a small multi-page site, built with Astro and hosted on Cloudflare. It has a homepage with a logo, an email address and a GitHub link, plus About and Privacy pages. Occasionally something else shows up.
+[mcwestling.com](https://mcwestling.com) is McWestling's website, built with Astro and hosted on Cloudflare. It has:
 
-Each published McWestling product has its own page at `mcwestling.com/products/<slug>/`, linked from [About](https://mcwestling.com/about/) and drawn from the `docs/public-page/` folder in the product's own repo.
+- a homepage with the logo, a contact email and a GitHub link
+- an [About](https://mcwestling.com/about/) page that says who we are and lists our products
+- a [Privacy](https://mcwestling.com/privacy/) page
+- a page for each published product at `mcwestling.com/products/<slug>/`, such as [Factory](https://mcwestling.com/products/factory/)
 
 ## Who it's for
 
-Anyone who comes across the McWestling name and wants to know who we are or how to reach us.
+Anyone who comes across the McWestling name and wants to know who we are, what we make or how to reach us.
 
 ## Running it
 
@@ -22,17 +25,17 @@ Needs Node 22.23.4 or later.
 - `npm run preview` serves the built `dist/` locally.
 - `npm run check` builds the site and tests the output.
 
-Pages are in `src/pages/`: a new markdown file there becomes a page in the shared layout, `src/layouts/Layout.astro`. `public/` holds `styles.css`, `app.js` and the images, which ship as they are.
+Pages are in `src/pages/`, and share the layout in `src/layouts/Layout.astro`. `public/` holds the styles, scripts and images, which ship as they are.
 
-Cloudflare builds and deploys every push to `main` as a Worker with static assets, set up in `wrangler.jsonc`. Pushes to other branches get a preview deploy, and Cloudflare comments its URL on the pull request. Preview URLs are public.
+Cloudflare builds and deploys every push to `main`, set up in `wrangler.jsonc`. Pushes to other branches get a preview deploy, and Cloudflare comments its URL on the pull request. Preview URLs are public.
 
 ## Product pages
 
-`products.json` lists the published products, each with a `slug`, a `repo` (`owner/name`) and an optional `emoji` shown beside its name. `node scripts/fetch-products.ts` copies each product's public page from its repo's default branch, `docs/public-page/README.md` into `src/content/products/<slug>.md` and `docs/public-page/images/` into `public/products/<slug>/images/`, using your logged-in `gh`, so private repos need no stored token. Commit the copied files; Astro renders it at `/products/<slug>/`. Factory's `docs/public-page-contract.md` describes the folder. Drawings arrive in black, white and grays, and the script gives each SVG the site's colours as it copies it. Each page shows the `created` and `updated` dates from its frontmatter, and the script refuses a page without them.
+Each product writes its own page, in the `docs/public-page/` folder of its repo. `products.json` lists the products published here, and `node scripts/fetch-products.ts` copies their pages into this repo. A page goes live when a pull request with the copied files merges.
 
-- **Add a product:** add its entry to `products.json` and a line for it on the About page, run the script, and open a pull request with both. That pull request is the approval to publish it.
-- **Update a page:** rerun the script and open a pull request with the change. A public page change in a product repo publishes nothing until then.
+[Agent instructions](AGENTS.md#product-pages) has the steps for adding a product or updating a page.
 
 ## Links
 
 - [Agent instructions](AGENTS.md)
+- [Public page contract](https://github.com/mcwestling/factory/blob/HEAD/docs/public-page-contract.md), which describes a product's `docs/public-page/` folder
