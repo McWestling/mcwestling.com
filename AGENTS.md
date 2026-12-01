@@ -6,6 +6,7 @@ The workspace values the skills read are in [`docs/issue-tracker.md`](https://gi
 
 - **Full check:** `npm run check` builds the site and runs the tests in `test/` against `dist/`. Run it before every push.
 - **Run the site:** `npm run dev`, or `npm run build` then `npm run preview` for the built output.
+- **Ports:** each worktree gets its own port from `scripts/dev-port` ([Factory's dev-port convention](https://github.com/mcwestling/factory/blob/HEAD/tools/orca/README.md)), and both servers start on it; `./scripts/dev-port` prints it. A taken port fails loudly instead of moving on, so stop the other server first. An explicit `PORT` wins.
 - **Product pages:** `node scripts/fetch-products.ts`; see [Product pages](#product-pages).
 - **Deploy:** Cloudflare's Git integration deploys `main`. Don't add a deploy workflow or a Cloudflare token.
 

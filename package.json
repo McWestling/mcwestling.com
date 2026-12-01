@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "PORT=\"${PORT:-$(./scripts/dev-port)}\" && export PORT && astro dev --port \"$PORT\"",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "PORT=\"${PORT:-$(./scripts/dev-port)}\" && export PORT && astro preview --port \"$PORT\"",
     "check": "astro build && node --test"
   },
   "devDependencies": {
