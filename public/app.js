@@ -116,15 +116,21 @@ posthog.capture('$pageview', pageviewProperties);
   // Gigi stands on flat ground seen from eye level, so she looks bigger the
   // farther her feet are below the horizon. Her height is a fixed share of
   // that distance (each asset's `height`), and a share under 1 keeps all of
-  // her below the horizon wherever she stands.
+  // her below the horizon wherever she stands. In front of the castle she
+  // also stays below `ceilingY`, the line where the castle meets the ground.
   const horizonY = () => document.documentElement.clientHeight * 0.5;
-  const sizeAt = (asset, feetY) => {
-    const width = Math.min(
-      ((feetY - horizonY()) * asset.height) / asset.aspect,
-      window.innerWidth * 0.56
+  const castleBaseY = (logoRect) => logoRect.bottom - logoRect.height * 0.02;
+  const sizeAt = (asset, feetY, ceilingY = -Infinity) => {
+    const height = Math.min(
+      (feetY - horizonY()) * asset.height,
+      feetY - ceilingY
     );
+    const width = Math.min(height / asset.aspect, window.innerWidth * 0.56);
     return { width, height: width * asset.aspect };
   };
+  // The nearest feet line where she is full size and still below the ceiling.
+  const nearestFeetY = (asset, ceilingY) =>
+    (ceilingY - asset.height * horizonY()) / (1 - asset.height);
   const clamp = (value, min, max) =>
     Math.min(Math.max(value, min), max);
   const lerp = (start, end, amount) =>
@@ -152,11 +158,11 @@ posthog.capture('$pageview', pageviewProperties);
     const asset = assets[state.type];
     const logoRect = logo.getBoundingClientRect();
     const contactRect = contact.getBoundingClientRect();
-    const groundStart = logoRect.bottom - logoRect.height * 0.04;
-    const groundEnd = Math.max(groundStart, contactRect.top - 12);
-    const depth = 0.08 + state.depth * 0.92;
-    const anchorY = lerp(groundStart, groundEnd, depth);
-    const { width, height } = sizeAt(asset, anchorY);
+    const castleBase = castleBaseY(logoRect);
+    const groundEnd = contactRect.top - 12;
+    const groundStart = Math.min(groundEnd, nearestFeetY(asset, castleBase));
+    const anchorY = lerp(groundStart, groundEnd, state.depth);
+    const { width, height } = sizeAt(asset, anchorY, castleBase);
     const wideViewport = clamp(
       (window.innerWidth - logoRect.width) / logoRect.width,
       0,
@@ -205,15 +211,23 @@ posthog.capture('$pageview', pageviewProperties);
       lerp(horizonY(), castleDepthLine, 0.5)
     );
     const backEnd = castleDepthLine - 8;
-    const frontStart = castleDepthLine + 8;
-    const frontEnd = Math.max(frontStart, contactRect.top - 14);
+    const castleBase = castleBaseY(logoRect);
+    const frontEnd = contactRect.top - 14;
+    const frontStart = Math.min(
+      frontEnd,
+      nearestFeetY(assets.walk, castleBase)
+    );
     const canWalkBehind = backEnd - backStart >= 24;
     const isInFront =
       state.walkLayer === "front" || !canWalkBehind;
     const anchorY = isInFront
       ? lerp(frontStart, frontEnd, state.walkDepth)
       : lerp(backStart, backEnd, state.walkDepth);
-    const { width, height } = sizeAt(assets.walk, anchorY);
+    const { width, height } = sizeAt(
+      assets.walk,
+      anchorY,
+      isInFront ? castleBase : -Infinity
+    );
     const top = anchorY - height;
     const start = state.walkDirection > 0
       ? -width - 24
