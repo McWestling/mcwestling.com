@@ -86,9 +86,10 @@ posthog.capture('$pageview', pageviewProperties);
 (() => {
   const stage = document.querySelector(".gigi-stage");
   const logo = document.querySelector(".logo");
-  const contact = document.querySelector(".contact");
+  // The ground runs from the castle down to the bottom of the scene.
+  const ground = document.querySelector("main");
 
-  if (!stage || !logo || !contact) {
+  if (!stage || !logo || !ground) {
     return;
   }
 
@@ -157,9 +158,9 @@ posthog.capture('$pageview', pageviewProperties);
   const placeGroundGigi = () => {
     const asset = assets[state.type];
     const logoRect = logo.getBoundingClientRect();
-    const contactRect = contact.getBoundingClientRect();
+    const groundRect = ground.getBoundingClientRect();
     const castleBase = castleBaseY(logoRect);
-    const groundEnd = contactRect.top - 12;
+    const groundEnd = groundRect.bottom - 12;
     const groundStart = Math.min(groundEnd, nearestFeetY(asset, castleBase));
     const anchorY = lerp(groundStart, groundEnd, state.depth);
     const { width, height } = sizeAt(asset, anchorY, castleBase);
@@ -203,7 +204,7 @@ posthog.capture('$pageview', pageviewProperties);
 
   const placeWalkingGigi = () => {
     const logoRect = logo.getBoundingClientRect();
-    const contactRect = contact.getBoundingClientRect();
+    const groundRect = ground.getBoundingClientRect();
     const castleDepthLine = logoRect.bottom - logoRect.height * 0.1;
     // Halfway back to the horizon at most, where she is still big enough to see.
     const backStart = Math.max(
@@ -212,7 +213,7 @@ posthog.capture('$pageview', pageviewProperties);
     );
     const backEnd = castleDepthLine - 8;
     const castleBase = castleBaseY(logoRect);
-    const frontEnd = contactRect.top - 14;
+    const frontEnd = groundRect.bottom - 14;
     const frontStart = Math.min(
       frontEnd,
       nearestFeetY(assets.walk, castleBase)

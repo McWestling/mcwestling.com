@@ -13,7 +13,9 @@
   --wordmark-size: clamp(4.75rem, 13vw, 9.75rem);
   --wordmark-line-height: 0.82;
   --wordmark-overlap: clamp(0.4rem, 1.2vw, 1.1rem);
-  --wordmark-safe-top: clamp(0.75rem, 2svh, 1.5rem);
+  --nav-top: clamp(0.75rem, 2svh, 1.5rem);
+  /* Below the nav, so the wordmark never runs into it. */
+  --wordmark-safe-top: calc(var(--nav-top) + 2rem);
   --wordmark-top: max(
     var(--wordmark-safe-top),
     calc(
@@ -273,28 +275,13 @@ h1 {
   }
 }
 
-.contact {
+/* Home's links sit top right, where the other pages keep theirs. */
+.home-nav {
   position: absolute;
-  inset-inline: 0;
-  bottom: clamp(1rem, 4svh, 3rem);
+  top: var(--nav-top);
+  right: clamp(1.25rem, 6vw, 5rem);
   z-index: 5;
-  display: grid;
-  justify-items: center;
-  padding-inline: inherit;
-}
-
-.links {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.35rem;
-  max-width: 42rem;
   color: var(--ground-link);
-  font-family: "Instrument Serif", Didot, "Bodoni 72",
-    "Times New Roman", serif;
-  font-size: clamp(1.15rem, 2.2vw, 1.55rem);
-  font-weight: 400;
-  line-height: 1.2;
 }
 
 a {
@@ -379,7 +366,8 @@ a:focus-visible {
   color: var(--ground-link);
 }
 
-.page-header nav {
+.page-header nav,
+.home-nav {
   display: flex;
   gap: 1.25rem;
   font-size: 1.05rem;

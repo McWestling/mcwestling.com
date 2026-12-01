@@ -16,6 +16,15 @@ test("home keeps its masthead, Gigi stage and links", () => {
   assert.doesNotMatch(html, /class="page-header"/);
 });
 
+test("home's links are a nav at the top right, not a block under the castle", () => {
+  const html = page("/");
+  const nav = html.match(/<nav class="home-nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
+  const links = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
+  assert.deepEqual(links, ["About", "GitHub", "Contact"]);
+  assert.match(nav, /href="mailto:inquiries@mcwestling\.com"/);
+  assert.doesNotMatch(html, /class="contact"/);
+});
+
 test("About and Privacy sit on the sheet under the shared header", () => {
   const about = page("/about/");
   assert.match(about, /<title>About · McWestling<\/title>/);
