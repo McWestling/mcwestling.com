@@ -96,16 +96,12 @@ posthog.capture('$pageview', pageviewProperties);
     flop: {
       src: "assets/gigi/gigi-flop.png",
       aspect: 383 / 652,
-      minScale: 0.15,
-      maxScale: 0.56,
-      maxWidth: 300,
+      height: 0.45,
     },
     loaf: {
       src: "assets/gigi/gigi-loaf.png",
       aspect: 345 / 490,
-      minScale: 0.14,
-      maxScale: 0.48,
-      maxWidth: 270,
+      height: 0.5,
     },
     face: {
       src: "assets/gigi/gigi-face.png",
@@ -113,7 +109,21 @@ posthog.capture('$pageview', pageviewProperties);
     walk: {
       src: "assets/gigi/gigi-walk.gif",
       aspect: 53 / 116,
+      height: 0.3,
     },
+  };
+
+  // Gigi stands on flat ground seen from eye level, so she looks bigger the
+  // farther her feet are below the horizon. Her height is a fixed share of
+  // that distance (each asset's `height`), and a share under 1 keeps all of
+  // her below the horizon wherever she stands.
+  const horizonY = () => document.documentElement.clientHeight * 0.5;
+  const sizeAt = (asset, feetY) => {
+    const width = Math.min(
+      ((feetY - horizonY()) * asset.height) / asset.aspect,
+      window.innerWidth * 0.56
+    );
+    return { width, height: width * asset.aspect };
   };
   const clamp = (value, min, max) =>
     Math.min(Math.max(value, min), max);
@@ -142,30 +152,11 @@ posthog.capture('$pageview', pageviewProperties);
     const asset = assets[state.type];
     const logoRect = logo.getBoundingClientRect();
     const contactRect = contact.getBoundingClientRect();
-    const horizonY = window.innerHeight * 0.5;
-    const groundStart = Math.max(
-      logoRect.bottom - logoRect.height * 0.04,
-      horizonY + 16
-    );
-    const groundEnd = Math.max(
-      groundStart + 48,
-      contactRect.top - 12
-    );
+    const groundStart = logoRect.bottom - logoRect.height * 0.04;
+    const groundEnd = Math.max(groundStart, contactRect.top - 12);
     const depth = 0.08 + state.depth * 0.92;
     const anchorY = lerp(groundStart, groundEnd, depth);
-    const perspective = clamp(
-      (anchorY - horizonY) / Math.max(contactRect.top - horizonY, 1),
-      0,
-      1
-    );
-    const nearScale = perspective ** 1.15;
-    const width = clamp(
-      logoRect.width *
-        lerp(asset.minScale, asset.maxScale, nearScale),
-      48,
-      Math.min(asset.maxWidth, window.innerWidth * 0.56)
-    );
-    const height = width * asset.aspect;
+    const { width, height } = sizeAt(asset, anchorY);
     const wideViewport = clamp(
       (window.innerWidth - logoRect.width) / logoRect.width,
       0,
@@ -183,11 +174,7 @@ posthog.capture('$pageview', pageviewProperties);
       8,
       window.innerWidth - width - 8
     );
-    const top = clamp(
-      anchorY - height,
-      horizonY + 4,
-      contactRect.top - height - 10
-    );
+    const top = anchorY - height;
 
     cameo.style.setProperty("--gigi-width", px(width));
     cameo.style.left = px(left);
@@ -211,40 +198,23 @@ posthog.capture('$pageview', pageviewProperties);
   const placeWalkingGigi = () => {
     const logoRect = logo.getBoundingClientRect();
     const contactRect = contact.getBoundingClientRect();
-    const horizonY = window.innerHeight * 0.5;
     const castleDepthLine = logoRect.bottom - logoRect.height * 0.1;
+    // Halfway back to the horizon at most, where she is still big enough to see.
     const backStart = Math.max(
       logoRect.bottom - logoRect.height * 0.32,
-      horizonY + 16
+      lerp(horizonY(), castleDepthLine, 0.5)
     );
     const backEnd = castleDepthLine - 8;
     const frontStart = castleDepthLine + 8;
-    const frontEnd = Math.max(
-      frontStart + 48,
-      contactRect.top - 14
-    );
+    const frontEnd = Math.max(frontStart, contactRect.top - 14);
     const canWalkBehind = backEnd - backStart >= 24;
     const isInFront =
       state.walkLayer === "front" || !canWalkBehind;
     const anchorY = isInFront
       ? lerp(frontStart, frontEnd, state.walkDepth)
       : lerp(backStart, backEnd, state.walkDepth);
-    const perspective = clamp(
-      (anchorY - horizonY) / Math.max(contactRect.top - horizonY, 1),
-      0,
-      1
-    );
-    const width = clamp(
-      logoRect.width * lerp(0.14, 0.28, perspective),
-      64,
-      Math.min(148, window.innerWidth * 0.34)
-    );
-    const height = width * assets.walk.aspect;
-    const top = clamp(
-      anchorY - height,
-      horizonY + 6,
-      contactRect.top - height - 10
-    );
+    const { width, height } = sizeAt(assets.walk, anchorY);
+    const top = anchorY - height;
     const start = state.walkDirection > 0
       ? -width - 24
       : window.innerWidth + 24;
