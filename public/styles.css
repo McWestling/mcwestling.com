@@ -4,7 +4,7 @@
   --ink: #17130f;
   --paper: #f7f2e8;
   --sheet-shadow: rgb(43 35 26 / 24%);
-  --horizon: 50vh;
+  --horizon: 50svh;
   --logo-size: min(clamp(21rem, 30vw, 30rem), 86vw, 35rem);
   --logo-ground-depth: clamp(5rem, 10vw, 9rem);
   --logo-top: calc(
@@ -13,7 +13,7 @@
   --wordmark-size: clamp(4.75rem, 13vw, 9.75rem);
   --wordmark-line-height: 0.82;
   --wordmark-overlap: clamp(0.4rem, 1.2vw, 1.1rem);
-  --wordmark-safe-top: clamp(0.75rem, 2vh, 1.5rem);
+  --wordmark-safe-top: clamp(0.75rem, 2svh, 1.5rem);
   --wordmark-top: max(
     var(--wordmark-safe-top),
     calc(
@@ -33,7 +33,8 @@ html {
   background: var(--ground);
 }
 
-/* The sky and the ground. Pinned to the window, so the horizon stays put while a page scrolls over it. */
+/* The sky and the ground. Pinned to the window, so the horizon stays put while a page scrolls over it.
+   svh is the window with a phone's toolbars showing, so home's castle and this horizon agree on a phone too. */
 html::before {
   content: "";
   position: fixed;
@@ -48,16 +49,28 @@ html::before {
   );
 }
 
+/* The footer follows the content, at the bottom of the window when the content is short. */
 body {
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   margin: 0;
   color: var(--ink);
   font-family: Georgia, "Times New Roman", serif;
 }
 
+/* Home is exactly one screen, footer included, so there is nothing to scroll and the scene can't move. */
+.home {
+  overscroll-behavior: none;
+}
+
+.home body {
+  height: 100svh;
+}
+
 main {
+  flex: 1;
   position: relative;
-  min-height: 100vh;
   overflow: hidden;
   padding-inline: clamp(1.25rem, 4vw, 4rem);
   text-align: center;
@@ -263,7 +276,7 @@ h1 {
 .contact {
   position: absolute;
   inset-inline: 0;
-  bottom: clamp(2rem, 9vh, 6rem);
+  bottom: clamp(1rem, 4svh, 3rem);
   z-index: 5;
   display: grid;
   justify-items: center;
@@ -305,10 +318,6 @@ a:focus-visible {
     --logo-size: min(clamp(19rem, 78vw, 28rem), 86vw);
     --logo-ground-depth: clamp(3.75rem, 10vw, 6rem);
     --wordmark-overlap: clamp(0.2rem, 1.5vw, 0.6rem);
-  }
-
-  .contact {
-    bottom: clamp(2rem, 8vh, 4rem);
   }
 }
 
@@ -355,9 +364,8 @@ a:focus-visible {
 }
 
 .page-main {
-  min-height: 100vh;
   overflow: visible;
-  padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 6vw, 5rem) 7rem;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1.25rem, 6vw, 5rem);
   text-align: left;
 }
 
@@ -576,14 +584,8 @@ a:focus-visible {
 }
 
 .site-footer {
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: 6;
-  display: block;
   padding: 0.65rem 1rem;
   color: var(--ground-link);
-  background: linear-gradient(transparent, var(--ground) 35%);
   font-size: 0.9rem;
   text-align: center;
 }

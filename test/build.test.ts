@@ -79,3 +79,12 @@ test("/products/factory/ renders Factory's public page on the sheet", () => {
 test("About links Factory to its product page", () => {
   assert.match(page("/about/"), /<a href="\/products\/factory\/">Factory<\/a>/);
 });
+
+test("home is one screen with nothing to scroll; the footer sits in the page flow", () => {
+  assert.match(page("/"), /<html lang="en" class="home">/);
+  assert.match(page("/about/"), /<html lang="en">/);
+  const css = readFileSync(new URL("../dist/styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.home body \{[^}]*height: 100svh;/);
+  assert.match(css, /--horizon: 50svh;/);
+  assert.doesNotMatch(css, /\.site-footer \{[^}]*position: fixed/);
+});
