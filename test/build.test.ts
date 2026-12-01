@@ -16,6 +16,15 @@ test("home keeps its masthead, Gigi stage and links", () => {
   assert.doesNotMatch(html, /class="page-header"/);
 });
 
+test("home's links are a nav at the top right, not a block under the castle", () => {
+  const html = page("/");
+  const nav = html.match(/<nav class="home-nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
+  const links = [...nav.matchAll(/<a [^>]*>([^<]+)<\/a>/g)].map((m) => m[1]);
+  assert.deepEqual(links, ["About", "GitHub", "Contact"]);
+  assert.match(nav, /href="mailto:inquiries@mcwestling\.com"/);
+  assert.doesNotMatch(html, /class="contact"/);
+});
+
 test("About and Privacy sit on the sheet under the shared header", () => {
   const about = page("/about/");
   assert.match(about, /<title>About · McWestling<\/title>/);
@@ -78,4 +87,13 @@ test("/products/factory/ renders Factory's public page on the sheet", () => {
 
 test("About links Factory to its product page", () => {
   assert.match(page("/about/"), /<a href="\/products\/factory\/">Factory<\/a>/);
+});
+
+test("home is one screen with nothing to scroll; the footer sits in the page flow", () => {
+  assert.match(page("/"), /<html lang="en" class="home">/);
+  assert.match(page("/about/"), /<html lang="en">/);
+  const css = readFileSync(new URL("../dist/styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.home body \{[^}]*height: 100svh;/);
+  assert.match(css, /--horizon: 50svh;/);
+  assert.doesNotMatch(css, /\.site-footer \{[^}]*position: fixed/);
 });
