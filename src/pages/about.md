@@ -6,7 +6,7 @@ description: About McWestling LLC and the products we build.
 
 # About McWestling
 
-McWestling is a family software factory and holding company founded by [Andrew Westling](https://andrewwestling.com). We build small and medium software products, with coding agents doing the building and a human making the decisions.
+McWestling is a family software workshop and holding company founded by [Andrew Westling](https://andrewwestling.com). We build small and medium software products, with coding agents doing the building and a human making the decisions.
 
 ## Our products
 
