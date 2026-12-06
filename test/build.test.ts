@@ -29,7 +29,7 @@ test("About and Privacy sit on the sheet under the shared header", () => {
   const about = page("/about/");
   assert.match(about, /<title>About · McWestling<\/title>/);
   assert.match(about, /<a href="\/about\/" aria-current="page">About<\/a>/);
-  assert.match(about, /<article class="page-content">\s*<h1[^>]*>About McWestling<\/h1>/);
+  assert.match(about, /<article class="page-content">\s*<h1[^>]*>About us<\/h1>/);
   assert.match(about, /currently in use by the <a href="https:\/\/bso\.nyc">Brooklyn Symphony Orchestra<\/a>\./);
 
   const privacy = page("/privacy/");
