@@ -1,6 +1,6 @@
 # mcwestling.com
 
-🏰 The website for McWestling, our family software factory and holding company
+🏰 The website for McWestling, our family software workshop and holding company
 
 ## What it does
 
