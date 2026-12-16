@@ -97,3 +97,10 @@ test("home is one screen with nothing to scroll; the footer sits in the page flo
   assert.match(css, /--horizon: 50svh;/);
   assert.doesNotMatch(css, /\.site-footer \{[^}]*position: fixed/);
 });
+
+// Without it, iOS WebKit sometimes draws the pages' SVG images in their light colors on a dark page.
+test("every page declares that it supports light and dark", () => {
+  for (const path of ["/", "/about/", "/products/factory/"]) {
+    assert.match(page(path), /<meta name="color-scheme" content="light dark"/, path);
+  }
+});
