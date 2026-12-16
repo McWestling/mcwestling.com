@@ -3,7 +3,7 @@ name: Factory
 pitch: The Factory turns ideas into finished software changes, with coding agents doing the building and a human making the decisions.
 url: https://github.com/mcwestling/factory
 created: 2026-11-30
-updated: 2026-12-04
+updated: 2026-12-15
 ---
 
 At McWestling we build most of our software with coding agents. The Factory is the set of steps and rules we follow when we work with them.
@@ -102,7 +102,7 @@ An agent picks up SHED-103, the task that records who borrowed a tool and when i
 
 ### <img src="images/icon-review.svg" alt="" width="26" height="20">Review
 
-We ask a second agent to read the change with fresh eyes. If it spots a problem, the first agent gets another turn. Once the reviewer is satisfied, a human takes a look.
+Once a change passes its checks, the Factory asks a second agent to read it with fresh eyes. Nobody has to remember to ask. If it spots a problem, the first agent gets another turn. Once the reviewer is satisfied, a human takes a look.
 
 When the list change comes up for review, we open Shed the way a neighbor would on a Saturday morning. Can we tell at a glance that Sam has the ladder, and when it's due back? If the line reads strangely, we send it back. When we're happy with it, we merge the change <img src="images/sym-done.svg" alt="" width="20" height="20"> into Shed.
 
@@ -124,7 +124,7 @@ As soon as a change is merged, an agent starts cleaning up. It checks what we de
 
 Each product has a set of tests and other checks we expect a change to pass. Verifier, the piece of the Factory that runs them, does so while the agent works. Before the agent can open a pull request, it has to show that they passed.
 
-The checks run again on the pull request. Once they pass, we ask the reviewer agent to read the change. After we merge, Verifier runs the checks once more and files a task if something breaks.
+The checks run again on the pull request. If they fail or the change conflicts with another change, Hopper can send an agent back to fix it. Once they pass, the Factory starts the review by itself. After we merge, Verifier runs the checks once more and files a task if something breaks.
 
 By the time we open the list in Shed, the checks have passed and a second agent has read the change. That leaves the human's review time for questions the checks can't answer, like whether a neighbor would mind seeing their name on the list.
 
@@ -142,7 +142,7 @@ We built three pieces to connect tools we already use.
 **What we built**
 
 - [Skills](https://github.com/mcwestling/factory#skills) give an agent written instructions for each step. You can use them on their own.
-- [Hopper](https://github.com/mcwestling/factory/tree/main/packages/hopper#readme) starts an agent in its own Orca workspace when a Linear task is ready. A hosted service keeps the queue of tasks, and a small macOS app on the machine that runs Orca takes the next one.
+- [Hopper](https://github.com/mcwestling/factory/tree/main/packages/hopper#readme) starts an agent in its own Orca workspace when a Linear task is ready. A hosted service keeps the queue of tasks, and a small macOS app on the machine that runs Orca takes the next one. It picks each launch's model by how much of each subscription is left and which resets soonest. It saves its strongest model for deep work that a quick check says needs it.
 - [Verifier](https://github.com/mcwestling/factory/tree/main/packages/verifier#readme) runs the product's checks.
 
 **What we use**
@@ -153,11 +153,11 @@ We built three pieces to connect tools we already use.
 
 ## Where it's going
 
-Right now we're teaching the Factory to file a task against itself when a problem gets past the checks. We'd like the checks to catch it the next time. After that, we want a passing check to start the review automatically. That's one less thing a human has to remember to ask for.
+Right now we're teaching the Factory to file a task against itself when a problem gets past the checks. We'd like the checks to catch it the next time.
 
 We also want a human to be able to review a change from anywhere, on a phone as easily as at a desk.
 
-We're still deciding whether small, low-risk changes should be able to merge on their own. We built the Factory so we could choose where to spend our attention. Which changes should a human see before they ship?
+Each project can now choose to let small, low-risk changes merge on their own after checks and review pass. Everything else waits for a human.
 
 ## Learn more
 
